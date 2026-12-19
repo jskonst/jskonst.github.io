@@ -1,0 +1,11 @@
+baseURL = 'https://jskonst.ru/'
+languageCode = 'ru'
+defaultContentLanguage = 'ru'
+title = 'jskonst'
+disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
+
+[outputs]
+home = ['HTML']
+section = ['HTML']
+page = ['HTML']

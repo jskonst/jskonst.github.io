@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="hero"><p class="eyebrow">J S K O N S T</p><h1>Проекты и заметки</h1><p class="lede">Демо, которые можно открыть прямо в браузере, и архив технического блога.</p></section>
+<section id="demos"><h2>Открыть демо</h2><div class="grid">
+{{ range site.Data.demos.apps }}<article class="card"><p class="eyebrow">{{ .kind }}</p><h3><a href="{{ .url }}">{{ .name }}</a></h3><p>{{ .summary }}</p><a class="action" href="{{ .url }}" aria-label="Открыть {{ .name }}">Открыть →</a></article>{{ end }}
+</div></section>
+<section><h2>Из архива блога</h2><ul class="entries">{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time></li>{{ end }}</ul><a href="/blog/archives/">Все записи</a></section>
+{{ end }}
