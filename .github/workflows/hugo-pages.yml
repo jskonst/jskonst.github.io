@@ -1,0 +1,71 @@
+name: Publish Hugo to GitHub Pages
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: root-site-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install pinned Hugo
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=hugo_0.145.0_linux-amd64.tar.gz
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            -o "$archive" "https://github.com/gohugoio/hugo/releases/download/v0.145.0/$archive"
+          echo "5be7b7d5026d01515685a8aad1ca015133c0569688819f139ae9fb21e33fd9aa  $archive" | sha256sum --check
+          mkdir -p hugo-bin
+          tar -xzf "$archive" -C hugo-bin hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - name: Build and verify static output
+        run: |
+          bash scripts/build.sh
+          python3 scripts/check.py
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Stage verified root site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish only this repository
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify the Hugo home went live
+        shell: bash
+        run: |
+          for attempt in {1..18}; do
+            if curl -fsSL --max-time 10 https://jskonst.ru/ -o "$RUNNER_TEMP/root-home.html" && grep -q 'id="demos"' "$RUNNER_TEMP/root-home.html"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The public home did not show the Hugo demo index within three minutes."
+          exit 1
+      - name: Verify existing public paths still respond
+        shell: bash
+        run: |
+          for path in /blog/archives/ /blog/2013/11/24/hello-world/ /blog/2013/12/12/word-links/ /atom.xml /sitemap.xml /b5-arcade/ /sec-quest/ /math4-trainer/ /knit/; do
+            curl -fsSL --retry 2 --max-time 15 -o /dev/null "https://jskonst.ru$path"
+          done

@@ -1,0 +1,148 @@
+{
+  "title": "Callback",
+  "date": "2013-12-11T15:48:00+04:00",
+  "url": "/platypus/callback.html"
+}
+<p>При разработке приложений часто возникает задача вызова нового окна, произведение определенных манипуляций и возврат полученного значения в окно, создавшее данный интерфейс.
+Рассмотрим реализацию данной задачи на примере создания диалогового окна, позволяющего выбрать временной интервал.
+Для начала добавим кнопку, по нажатии которой будет вызываться окно выбора интервала, как указано на рис.1.</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9760/79520833.18/0_a632a_3590b54b_XL.png" alt="adding button for time dialog" /></p>
+
+<p>Рис.1 Добавлена кнопка выбора интервала</p>
+
+<p>Функции и графический интерфейс для работы с датами и выбора интервала предоставляются в виде дополнительного набора модулей и могут быть скачаны по ссылке <strong>(будет доступна позднее)</strong>. Внешний вид интерфейса модуля для выбора интервала дат и набор файлов (слева) представлен на рис.2.</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9503/79520833.18/0_a632b_207a1983_XL.png" alt="interface for interval selection" /></p>
+
+<p>Рис.2 Графический интерфейс выбора интервала</p>
+
+<p>Прежде чем переходить к добавлению нового окна, следует добавить параметры в запрос, возвращающий визиты питомцев. Для добавления параметра. следует открыть запрос и к списку добавить новые параметры <code>fromDateParam</code> и <code>toDateParam</code>.
+Настройка свойств нового параметра представлена на рис.3.</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9763/79520833.18/0_a632d_a17dccf_L.png" alt="add parametr" /></p>
+
+<p>Рис.3 Добавление параметра в запрос</p>
+
+<p>Новые параметры следует связать с полями таблицы. как показано на рис.4.</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9508/79520833.18/0_a632c_44eb0595_XL.png" alt="change query" /></p>
+
+<p>Рис.4 Измененный вид запроса</p>
+
+<p>Получившийся текст запроса следует немного видоизменить, таким образом, как показано в блоке кода ниже. Добавление операторов сравнения <code>&gt;</code> и <code>&lt;</code> позволяют выбирать данные между датами, переданными в параметрах. В запросе также добавлена проверка параметров на <code>NULL</code>, чтобы в отсутствии их значений возвращать весь диапазон данных.</p>
+
+<figure class='code'><figcaption><span>Измененный вид запроса</span></figcaption><div class="highlight"><table><tr><td class="gutter"><pre class="line-numbers"><span class='line-number'>1</span>
+<span class='line-number'>2</span>
+<span class='line-number'>3</span>
+<span class='line-number'>4</span>
+<span class='line-number'>5</span>
+<span class='line-number'>6</span>
+<span class='line-number'>7</span>
+<span class='line-number'>8</span>
+<span class='line-number'>9</span>
+<span class='line-number'>10</span>
+<span class='line-number'>11</span>
+<span class='line-number'>12</span>
+</pre></td><td class='code'><pre><code class='mysql'><span class='line'><span class="cm">/**</span>
+</span><span class='line'><span class="cm"> * </span>
+</span><span class='line'><span class="cm"> * @author jskonst</span>
+</span><span class='line'><span class="cm"> * @name VisitsQuery</span>
+</span><span class='line'><span class="cm"> * </span>
+</span><span class='line'><span class="cm"> */</span>
+</span><span class='line'><span class="k">Select</span> <span class="n">t1</span><span class="p">.</span><span class="n">VISIT_ID</span><span class="p">,</span> <span class="n">t1</span><span class="p">.</span><span class="n">PETID</span><span class="p">,</span> <span class="n">t1</span><span class="p">.</span><span class="n">FROMDATE</span>
+</span><span class='line'><span class="p">,</span> <span class="n">t1</span><span class="p">.</span><span class="n">TODATE</span><span class="p">,</span> <span class="n">t1</span><span class="p">.</span><span class="n">DESCRIPTION</span>
+</span><span class='line'><span class="k">From</span> <span class="n">VISIT</span> <span class="n">t1</span>
+</span><span class='line'> <span class="k">Inner</span> <span class="k">Join</span> <span class="n">PetsQuery</span> <span class="n">q</span> <span class="k">on</span> <span class="n">t1</span><span class="p">.</span><span class="n">PETID</span> <span class="o">=</span> <span class="n">q</span><span class="p">.</span><span class="n">PET_ID</span>
+</span><span class='line'> <span class="k">Where</span> <span class="p">(:</span><span class="n">fromDateParam</span> <span class="k">is</span> <span class="no">NULL</span> <span class="k">or</span> <span class="p">:</span><span class="n">fromDateParam</span> <span class="o">&lt;</span> <span class="n">t1</span><span class="p">.</span><span class="n">FROMDATE</span><span class="p">)</span>
+</span><span class='line'> <span class="k">and</span> <span class="p">(:</span><span class="n">toDateParam</span> <span class="k">is</span> <span class="no">NULL</span> <span class="k">or</span> <span class="p">:</span><span class="n">toDateParam</span> <span class="o">&gt;</span> <span class="n">t1</span><span class="p">.</span><span class="n">TODATE</span><span class="p">)</span>
+</span></code></pre></td></tr></table></div></figure>
+
+
+<p>К получившемуся запросу добавляем параметры в модели данных (рис.5).</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9313/79520833.18/0_a632e_a3855573_XL.png" alt="change model" /></p>
+
+<p>Рис.5 Измененный вид модели с параметрами времени</p>
+
+<p>Теперь можно добавить обработчик кнопки и callback-функцию, которая будет выполнена по закрытии окна выбора временного интервала.
+Функция обработчика представлена ниже. В качестве параметра функции отображения модального окна <code>showModal()</code> передается callback-функция <code>refreshInterval</code>.</p>
+
+<figure class='code'><figcaption><span>Содержимое функции обработчика нажатия кнопки выбора интервала</span></figcaption><div class="highlight"><table><tr><td class="gutter"><pre class="line-numbers"><span class='line-number'>1</span>
+<span class='line-number'>2</span>
+<span class='line-number'>3</span>
+<span class='line-number'>4</span>
+<span class='line-number'>5</span>
+<span class='line-number'>6</span>
+<span class='line-number'>7</span>
+</pre></td><td class='code'><pre><code class='javascript'><span class='line'><span class="kd">function</span> <span class="nx">buttonActionPerformed</span><span class="p">(</span><span class="nx">evt</span><span class="p">)</span> <span class="p">{</span>
+</span><span class='line'>  <span class="c1">//создаем экземпляр</span>
+</span><span class='line'>    <span class="c1">// PeriodSelector взято из аннотации @name</span>
+</span><span class='line'>        <span class="kd">var</span> <span class="nx">timeSelect</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">PeriodSelector</span><span class="p">();</span>
+</span><span class='line'>        <span class="c1">//отображаем модальное окно и передаем callback-функцию в виде параметра</span>
+</span><span class='line'>        <span class="nx">timeSelect</span><span class="p">.</span><span class="nx">showModal</span><span class="p">(</span><span class="nx">refreshInterval</span><span class="p">);</span>
+</span><span class='line'><span class="p">}</span>
+</span></code></pre></td></tr></table></div></figure>
+
+
+<p>Прежде чем переходить к <code>refreshInterval</code> следует рассмотреть то, что возвращает диалог выбора интервала времени. Как видно из кода. приведенного ниже, функция возвращает <code>JSON</code> с двумя полями <code>begdate</code> и <code>enddate</code>.</p>
+
+<figure class='code'><figcaption><span>Тело функции, возвращающей значения по окончании выбора периода</span></figcaption><div class="highlight"><table><tr><td class="gutter"><pre class="line-numbers"><span class='line-number'>1</span>
+<span class='line-number'>2</span>
+<span class='line-number'>3</span>
+<span class='line-number'>4</span>
+<span class='line-number'>5</span>
+<span class='line-number'>6</span>
+<span class='line-number'>7</span>
+<span class='line-number'>8</span>
+<span class='line-number'>9</span>
+<span class='line-number'>10</span>
+<span class='line-number'>11</span>
+</pre></td><td class='code'><pre><code class='javascript'><span class='line'><span class="cm">/**</span>
+</span><span class='line'><span class="cm"> * Возвращает выбранный период в виде объекта со свойствами</span>
+</span><span class='line'><span class="cm"> * @return {Object} Объект со свойствами &lt;code&gt;begdate&lt;/code&gt; - начало выбранного периода</span>
+</span><span class='line'><span class="cm"> *  и &lt;code&gt;enddate&lt;/code&gt; - конец выбранного периода</span>
+</span><span class='line'><span class="cm"> */</span>
+</span><span class='line'><span class="kd">function</span> <span class="nx">getPeriod</span><span class="p">()</span> <span class="p">{</span>
+</span><span class='line'>    <span class="k">return</span> <span class="p">{</span>
+</span><span class='line'>        <span class="nx">begdate</span><span class="o">:</span> <span class="nx">self</span><span class="p">.</span><span class="nx">parBegDate</span><span class="p">,</span>
+</span><span class='line'>        <span class="nx">enddate</span><span class="o">:</span> <span class="nx">self</span><span class="p">.</span><span class="nx">parEndDate</span>
+</span><span class='line'>    <span class="p">};</span>
+</span><span class='line'><span class="p">}</span>
+</span></code></pre></td></tr></table></div></figure>
+
+
+<p>Рассмотрим содержимое callback-функции <code>refreshInterval</code>. Параметр <code>returnedVals</code> в результате вызова получит значение возвращаемого <code>JSON</code> объекта. Соответствующие поля начала и конца периода передаем в параметры модели.</p>
+
+<figure class='code'><figcaption><span>Содержимое callback-функции</span></figcaption><div class="highlight"><table><tr><td class="gutter"><pre class="line-numbers"><span class='line-number'>1</span>
+<span class='line-number'>2</span>
+<span class='line-number'>3</span>
+<span class='line-number'>4</span>
+<span class='line-number'>5</span>
+<span class='line-number'>6</span>
+<span class='line-number'>7</span>
+</pre></td><td class='code'><pre><code class='javascript'><span class='line'><span class="kd">function</span> <span class="nx">refreshInterval</span><span class="p">(</span><span class="nx">returnedVals</span><span class="p">){</span>
+</span><span class='line'>    <span class="c1">//returnedVals - параметры. возвращаемые модальным окном</span>
+</span><span class='line'>    <span class="nx">self</span><span class="p">.</span><span class="nx">fromDate</span> <span class="o">=</span> <span class="nx">returnedVals</span><span class="p">.</span><span class="nx">begdate</span><span class="p">;</span>
+</span><span class='line'>    <span class="nx">self</span><span class="p">.</span><span class="nx">toDate</span> <span class="o">=</span> <span class="nx">returnedVals</span><span class="p">.</span><span class="nx">enddate</span><span class="p">;</span>
+</span><span class='line'>    <span class="c1">//перевыполняем запрос</span>
+</span><span class='line'>    <span class="nx">self</span><span class="p">.</span><span class="nx">pQuery</span><span class="p">.</span><span class="nx">requery</span><span class="p">();</span>
+</span><span class='line'><span class="p">}</span>
+</span></code></pre></td></tr></table></div></figure>
+
+
+<p>Результат работы можно посмотреть на рис.6-8.</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9826/79520833.18/0_a6330_c8f5f73f_XL.png" alt="before time selection" /></p>
+
+<p>Рис.6 Работа без выбранного интервала времени</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9509/79520833.18/0_a6331_9ae454d3_XL.png" alt="time selection" /></p>
+
+<p>Рис.7 Интерфейс выбора интервала времени</p>
+
+<p><img src="https://img-fotki.yandex.ru/get/9311/79520833.18/0_a632f_6c6c935c_XL.png" alt="after time selection" /></p>
+
+<p>Рис.8 Результат фильтрации данных по временному интервалу</p>
+
+<p><strong>P.S.</strong> Если руководство непонятно, то можно оставить соответствующий комментарий.</p>
