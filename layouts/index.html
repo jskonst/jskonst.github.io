@@ -4,7 +4,7 @@
     <p class="eyebrow lab-kicker">JSKONST / ПРОЕКТЫ И ЗАМЕТКИ</p>
     <h1 id="lab-heading">Инженерный<br>журнал</h1>
     <p class="lede">Браузерные эксперименты, учебные инструменты и технические заметки.</p>
-    <div class="lab-hero-links"><a href="#demos">К проектам ↓</a><a href="/blog/archives/">Архив блога ↗</a></div>
+    <div class="lab-hero-links"><a href="#demos">К проектам ↓</a><a href="/blog/archives/">Архив блога →</a></div>
   </div>
   <div class="lab-mark" aria-hidden="true"><span>JSK</span><b>+</b><small>ПРОТОТИПЫ<br>И ЗАМЕТКИ</small></div>
 </section>
@@ -17,7 +17,7 @@
       <h3>{{ .name }}</h3>
       <p>{{ .summary }}</p>
       <p class="lab-feature">{{ .feature }}</p>
-      <a class="action" href="{{ .url }}" aria-label="Открыть {{ .name }}">Открыть демо <span aria-hidden="true">↗</span></a>
+      <a class="action" href="{{ .url }}" aria-label="Открыть {{ .name }}">Открыть демо <span aria-hidden="true">→</span></a>
     </article>
     {{ end }}
   </div>
@@ -27,6 +27,6 @@
   <ul class="entries">{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time></li>{{ end }}
   </ul>
-  <a href="/blog/archives/">Все записи ↗</a>
+  <a href="/blog/archives/">Все записи →</a>
 </section>
 {{ end }}
