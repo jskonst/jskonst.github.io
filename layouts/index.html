@@ -1,8 +1,32 @@
 {{ define "main" }}
-<section class="hero"><p class="eyebrow">J S K O N S T</p><h1>Проекты и заметки</h1><p class="lede">Демо, которые можно открыть прямо в браузере, и архив технического блога.</p></section>
-<section id="demos"><h2>Открыть демо</h2><div class="grid">
-{{ range site.Data.demos.apps }}<article class="card"><p class="eyebrow">{{ .kind }}</p><h3><a href="{{ .url }}">{{ .name }}</a></h3><p>{{ .summary }}</p><a class="action" href="{{ .url }}" aria-label="Открыть {{ .name }}">Открыть →</a></article>{{ end }}
-</div></section>
-<section><h2>Из архива блога</h2><ul class="entries">{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time></li>{{ end }}</ul><a href="/blog/archives/">Все записи</a></section>
+<section class="hero lab-hero" aria-labelledby="lab-heading">
+  <div class="lab-hero-content">
+    <p class="eyebrow lab-kicker">JSKONST / ПРОЕКТЫ И ЗАМЕТКИ</p>
+    <h1 id="lab-heading">Инженерный<br>журнал</h1>
+    <p class="lede">Браузерные эксперименты, учебные инструменты и технические заметки.</p>
+    <div class="lab-hero-links"><a href="#demos">К проектам ↓</a><a href="/blog/archives/">Архив блога ↗</a></div>
+  </div>
+  <div class="lab-mark" aria-hidden="true"><span>JSK</span><b>+</b><small>ПРОТОТИПЫ<br>И ЗАМЕТКИ</small></div>
+</section>
+<section id="demos" class="lab-projects" aria-labelledby="demos-heading">
+  <header class="lab-section"><p class="eyebrow">01 / ПРОЕКТЫ</p><h2 id="demos-heading">Можно запустить</h2><p class="lede">Рабочие демо, которые открываются прямо в браузере.</p></header>
+  <div class="grid lab-grid">
+    {{ range site.Data.demos.apps }}
+    <article class="card lab-card">
+      <div class="lab-card-label"><span>{{ .code }}</span><span>{{ .kind }}</span></div>
+      <h3>{{ .name }}</h3>
+      <p>{{ .summary }}</p>
+      <p class="lab-feature">{{ .feature }}</p>
+      <a class="action" href="{{ .url }}" aria-label="Открыть {{ .name }}">Открыть демо <span aria-hidden="true">↗</span></a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+<section class="lab-archive" aria-labelledby="archive-heading">
+  <header class="lab-section"><p class="eyebrow">02 / ЗАМЕТКИ</p><h2 id="archive-heading">Из архива блога</h2></header>
+  <ul class="entries">{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time></li>{{ end }}
+  </ul>
+  <a href="/blog/archives/">Все записи ↗</a>
+</section>
 {{ end }}

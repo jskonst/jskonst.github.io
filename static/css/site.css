@@ -1,1 +1,37 @@
 :root{color-scheme:dark;--ink:#f2f1e9;--muted:#c0c6c1;--bg:#141919;--line:#45544f;--accent:#a9e3cb}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 42% 0,#22312b,var(--bg) 62%);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}.wrap{width:min(calc(100% - 2.4rem),64rem);margin-inline:auto}a{color:var(--accent);text-underline-offset:.18em}a:focus-visible{outline:2px solid #f5d485;outline-offset:3px}.site-header{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:1.2em 0;border-bottom:1px solid var(--line)}.site-header nav{display:flex;gap:1em;flex-wrap:wrap}.brand{font-weight:800;text-decoration:none}.hero{padding:clamp(2rem,7vw,5rem) 0 1.4rem}.eyebrow{font-size:.77rem;letter-spacing:.13em;color:var(--accent);font-weight:800;text-transform:uppercase}h1,h2,h3,p{margin:0 0 .45em}h1{font-size:clamp(2.4rem,7.6vw,5rem);line-height:1.06;font-weight:780}h2{font-size:1.7rem}h3{font-size:1.2rem}.lede,article p,time,.site-footer{color:var(--muted)}section{margin-bottom:2.4rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem}.card{display:flex;flex-direction:column;align-items:flex-start;padding:1.15rem;border:1px solid var(--line);border-radius:1rem;background:#1c2422}.action{margin-top:auto;padding-top:.45rem;font-weight:750}.entries{list-style:none;padding:0}.entries>li{display:flex;gap:.45rem 1rem;flex-wrap:wrap;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}.reading{max-width:48rem;padding:2rem 0}.reading h1{font-size:clamp(2rem,6vw,3.8rem)}.reading p,.reading ol,.reading ul{margin-bottom:1em}.reading :is(img,video,iframe){max-width:100%;height:auto}.reading code{overflow-wrap:anywhere}.site-footer{padding:1rem 0 1.8rem;border-top:1px solid var(--line)}
+
+/* Home: engineering notebook. Historical articles retain their original layout. */
+.lab-hero {
+  --lab-border:#385765;
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:clamp(1rem,4vw,3rem);
+  margin:1.75rem 0 2.7rem;padding:clamp(1.3rem,5vw,3.8rem);
+  border:1px solid var(--lab-border);background-color:#19262c;
+  background-image:linear-gradient(to right,#456f7c30 1px,transparent 1px),linear-gradient(to bottom,#456f7c30 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.lab-hero h1{max-width:12ch;font-size:clamp(2rem,7vw,5.25rem);letter-spacing:-.055em;overflow-wrap:normal}
+.lab-hero .lede{max-width:42ch}
+.lab-kicker,.lab-section>.eyebrow,.lab-card-label,.lab-feature,.lab-mark{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.lab-kicker{color:#bbebf8}
+.lab-hero-links{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin-top:1.2rem}
+.lab-mark{position:relative;min-height:8.5rem;display:grid;align-content:space-between;padding:1rem;
+  color:#b6dfec;border:1px dashed #7ba1ae;background:#162127d9}
+.lab-mark span{font-size:.9rem;letter-spacing:.25em}
+.lab-mark b{position:absolute;top:.15rem;right:.7rem;font-size:1.35rem;font-weight:400}
+.lab-mark small{font-size:.75rem;line-height:1.6;letter-spacing:.13em}
+.lab-projects{scroll-margin-top:1.25rem}
+.lab-section{margin:0 0 1rem}
+.lab-section>.eyebrow{color:#bbebf8}
+.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.lab-card{padding:1.1rem;border-radius:.35rem;background:#1a2529;border-color:#47616b}
+.lab-card-label{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:1.05rem;
+  color:#bbebf8;font-size:.75rem;letter-spacing:.05em}
+.lab-card-label span:first-child{padding:.1rem .35rem;border:1px solid #5b7d88}
+.lab-card h3{margin-bottom:.55rem}
+.lab-card .lab-feature{margin-top:.55rem;color:#c5d5d9;font-size:.81rem}
+.lab-card .action{margin-top:auto;margin-bottom:-.15rem;padding:.75rem 0 .35rem}
+.lab-archive{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+@media(max-width:50rem){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:32rem){.lab-hero{grid-template-columns:1fr;margin-top:1.2rem}.lab-mark{display:none}.lab-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+

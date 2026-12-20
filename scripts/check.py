@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 ORIGIN = "https://jskonst.ru"
 BASE = "da04b302eef0b72eda4e27da2d36efb607a27491"
-DEMOS = {"/b5-arcade/", "/sec-quest/", "/math4-trainer/", "/knit/"}
+FEATURED = {"/b5-arcade/", "/sec-quest/", "/math4-trainer/"}
+DEMO_ROOTS = FEATURED | {"/knit/", "/day-route/"}
 
 
 class Links(HTMLParser):
@@ -54,7 +55,7 @@ for page in OUT.rglob("*.html"):
         if link.netloc and link.netloc != "jskonst.ru":
             continue
         target = link.path
-        if not target or not target.startswith("/") or target in DEMOS:
+        if not target or not target.startswith("/") or target in DEMO_ROOTS:
             continue
         local = OUT / target.lstrip("/")
         assert (local / "index.html" if target.endswith("/") else local).is_file(), (name, target)
@@ -70,8 +71,12 @@ feed = ElementTree.parse(OUT / "atom.xml")
 old_feed = ElementTree.parse(ROOT / "atom.xml")
 assert [x.text for x in feed.findall(".//{*}id")] == [x.text for x in old_feed.findall(".//{*}id")]
 assert all(x.attrib["href"].startswith(ORIGIN + "/") for x in feed.findall(".//{*}link"))
-assert set(parsed(OUT / "index.html").edges) >= {ORIGIN + route for route in DEMOS}
-assert all(not (OUT / route.strip("/")).exists() for route in DEMOS)
+home = OUT / "index.html"
+home_links = set(parsed(home).edges)
+assert {ORIGIN + route for route in FEATURED} <= home_links
+assert not any(urlsplit(link).path.rstrip("/") == "/knit" for link in home_links), "knit must be unlisted"
+assert 'id="demos"' in home.read_text(encoding="utf-8")
+assert all(not (OUT / route.strip("/")).exists() for route in DEMO_ROOTS)
 class QuietHTTP(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
