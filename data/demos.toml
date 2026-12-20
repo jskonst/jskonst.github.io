@@ -1,23 +1,23 @@
 [[apps]]
+code = '01'
 name = 'B5 Arcade'
-kind = 'Игра'
+kind = 'Аркада'
 url = 'https://jskonst.ru/b5-arcade/'
-summary = 'Браузерная аркада со Starfury и полем астероидов.'
+summary = 'Starfury в поле астероидов. Лётный прототип по мотивам «Вавилона 5».'
+feature = 'Боковой манёвр и крен'
 
 [[apps]]
+code = '02'
 name = 'SEC//QUEST'
-kind = 'Игра'
+kind = 'Квест'
 url = 'https://jskonst.ru/sec-quest/'
-summary = 'Браузерный квест.'
+summary = 'Интерактивный браузерный квест о компьютерной безопасности.'
+feature = 'Сценарий с выбором действий'
 
 [[apps]]
+code = '03'
 name = 'Math4 Trainer'
 kind = 'Тренажёр'
 url = 'https://jskonst.ru/math4-trainer/'
-summary = 'Упражнения по математике.'
-
-[[apps]]
-name = 'Выкройки'
-kind = 'Инструмент'
-url = 'https://jskonst.ru/knit/'
-summary = 'Браузерный инструмент для работы с выкройками.'
+summary = 'Набор упражнений по математике, которые можно решать прямо на странице.'
+feature = 'Практика в браузере'
