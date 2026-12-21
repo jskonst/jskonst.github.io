@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 ORIGIN = "https://jskonst.ru"
 BASE = "da04b302eef0b72eda4e27da2d36efb607a27491"
-FEATURED = {"/b5-arcade/", "/sec-quest/", "/math4-trainer/"}
+FEATURED = {"/b5-arcade/", "/sec-quest/", "/math4-trainer/", "/srw/"}
 DEMO_ROOTS = FEATURED | {"/knit/", "/day-route/"}
 
 
